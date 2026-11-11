@@ -36,12 +36,9 @@ interface CustomerSummary {
     invoices?: CustomerInvoice[];
 }
 
-export type DeliveryStatus = 'not_delivered' | 'has_concern' | 'has_return' | null;
-
 export function useArrivalDetails(plan: KioskDispatchPlan | null, open: boolean) {
     const [loading, setLoading] = React.useState(false);
     const [customers, setCustomers] = React.useState<CustomerSummary[]>([]);
-    const [deliveryStatuses, setDeliveryStatuses] = React.useState<Record<string, DeliveryStatus>>({});
     const [error, setError] = React.useState<string | null>(null);
 
     const fetchData = React.useCallback(async () => {
@@ -106,22 +103,10 @@ export function useArrivalDetails(plan: KioskDispatchPlan | null, open: boolean)
         }
     }, [open, fetchData]);
 
-    const handleStatusChange = (customerCode: string, status: DeliveryStatus) => {
-        setDeliveryStatuses(prev => {
-            const current = prev[customerCode];
-            return {
-                ...prev,
-                [customerCode]: current === status ? null : status
-            };
-        });
-    };
-
     return {
         loading,
         customers,
-        deliveryStatuses,
         error,
-        handleStatusChange,
         fetchData
     };
 }

@@ -309,7 +309,7 @@ export function DispatchModal({ plan, open, onOpenChange, onSuccess }: DispatchM
         setIsConfirming(true);
 
         try {
-            const nextStatus = isDispatch ? "For Inbound" : isInbound ? "For Clearance" : plan.status;
+            const nextStatus = isDispatch ? "For Inbound" : plan.status;
 
             const response = await fetch("/api/kiosk-management/inbound-outbound", {
                 method: "PATCH",
@@ -322,7 +322,6 @@ export function DispatchModal({ plan, open, onOpenChange, onSuccess }: DispatchM
                     driver_verified: driverChecked,
                     helper_verified_rfids: verifiedHelperRfids, // Send all verified RFIDs (original + overrides)
                     [isDispatch ? "time_of_dispatch" : "time_of_arrival"]: new Date().toISOString(), // Correct timestamp field based on mode
-                    deliveryStatuses,
                     remarks
                 })
             });
@@ -546,7 +545,7 @@ export function DispatchModal({ plan, open, onOpenChange, onSuccess }: DispatchM
                 open={showArrivalSummaryModal}
                 onOpenChange={setShowArrivalSummaryModal}
                 plan={plan}
-                onConfirm={handleConfirm}
+                onConfirm={(_, remarks) => handleConfirm(undefined, remarks)}
                 isConfirming={isConfirming}
             />
 

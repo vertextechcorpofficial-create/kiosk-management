@@ -3,18 +3,17 @@
 import * as React from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Loader2, Users, FileText, AlertCircle, CheckCircle2, Truck, User } from "lucide-react";
 
 import type { KioskDispatchPlan } from "../types";
-import { useArrivalDetails, type DeliveryStatus } from "../hooks/useArrivalDetails";
+import { useArrivalDetails } from "../hooks/useArrivalDetails";
 
 interface ArrivalDetailsModalProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     plan: KioskDispatchPlan | null;
-    onConfirm: (deliveryStatuses?: Record<string, DeliveryStatus>, remarks?: string) => Promise<void>;
+    onConfirm: (deliveryStatuses?: Record<string, string | null>, remarks?: string) => Promise<void>;
     isConfirming: boolean;
 }
 
@@ -25,8 +24,7 @@ export function ArrivalDetailsModal({
     onConfirm,
     isConfirming,
 }: ArrivalDetailsModalProps) {
-    const { loading, customers, deliveryStatuses, error, handleStatusChange, fetchData } =
-        useArrivalDetails(plan, open);
+    const { loading, customers, error, fetchData } = useArrivalDetails(plan, open);
     const [remarks, setRemarks] = React.useState("");
 
     if (!plan) return null;
@@ -35,8 +33,8 @@ export function ArrivalDetailsModal({
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="w-[calc(100vw-24px)] sm:max-w-[850px] md:max-w-[950px] lg:max-w-[1050px] rounded-2xl overflow-hidden p-0 border shadow-2xl flex flex-col max-h-[90vh]">
-                {/* subtle top accent (like step modal style) */}
+            <DialogContent className="w-[calc(100vw-24px)] sm:max-w-[700px] md:max-w-[800px] rounded-2xl overflow-hidden p-0 border shadow-2xl flex flex-col max-h-[90vh]">
+                {/* subtle top accent */}
                 <div className="h-1.5 w-full bg-red-500" />
 
                 {/* Header */}
@@ -49,11 +47,11 @@ export function ArrivalDetailsModal({
                             </DialogTitle>
 
                             <p className="mt-1.5 text-sm sm:text-base text-muted-foreground font-medium pl-9">
-                                Feedback for <span className="text-foreground font-bold">{plan.doc_no}</span>
+                                Review for <span className="text-foreground font-bold">{plan.doc_no}</span>
                             </p>
                         </div>
 
-                        {/* compact chips like 2nd image */}
+                        {/* compact chips */}
                         <div className="hidden sm:flex items-center gap-3 shrink-0">
                             <div className="flex items-center gap-2.5 px-4 py-2 rounded-full border bg-muted/20">
                                 <Truck className="h-4 w-4 text-muted-foreground" />
@@ -108,92 +106,48 @@ export function ArrivalDetailsModal({
                         </div>
                     ) : (
                         <div className="space-y-6">
-                            <div className="rounded-2xl border bg-background overflow-hidden">
-                                <table className="w-full text-left border-collapse">
-                                    <colgroup>
-                                        <col />
-                                        <col style={{ width: 140 }} />
-                                        <col style={{ width: 140 }} />
-                                        <col style={{ width: 140 }} />
-                                    </colgroup>
+                            <div className="space-y-3">
+                                <div className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground px-1">
+                                    Customer Information
+                                </div>
 
-                                    <thead className="sticky top-0 z-10 bg-muted/95 backdrop-blur-sm border-b">
-                                        <tr>
-                                            <th className="px-5 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
-                                                Customer Information
-                                            </th>
-                                            <th className="px-3 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-red-600 text-center">
-                                                Not Delivered
-                                            </th>
-                                            <th className="px-3 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-orange-600 text-center">
-                                                Has Concern
-                                            </th>
-                                            <th className="px-3 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-rose-600 text-center">
-                                                Has Return
-                                            </th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody className="divide-y">
-                                        {customers.map((customer) => {
-                                            const code = customer.customer_code;
-                                            const selected = deliveryStatuses[code];
-
-                                            return (
-                                                <tr key={code} className="hover:bg-muted/10 transition-colors">
-                                                    <td className="px-5 py-4">
-                                                        <div className="flex items-start gap-3 min-w-0">
-                                                            <div className="h-10 w-10 mt-0.5 rounded-xl bg-red-500/5 border border-red-500/10 flex items-center justify-center shrink-0">
-                                                                <Users className="h-4 w-4 text-red-600" />
-                                                            </div>
-                                                            <div className="min-w-0 flex-1">
-                                                                <div className="text-sm font-black text-foreground uppercase truncate">
-                                                                    {customer.customer_name}
-                                                                </div>
-                                                                <div className="text-[10px] font-bold text-muted-foreground/70 tracking-widest uppercase mb-1.5">
-                                                                    Code: {code}
-                                                                </div>
-                                                                {customer.invoices && customer.invoices.length > 0 && (
-                                                                    <ul className="mt-2 list-disc list-inside text-xs font-semibold text-muted-foreground/80 tracking-wide space-y-1">
-                                                                        {customer.invoices.map((inv, idx) => (
-                                                                            <li key={idx}>
-                                                                                {inv.no} &mdash; <span className="font-bold text-foreground/80">₱{inv.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                                                                            </li>
-                                                                        ))}
-                                                                    </ul>
-                                                                )}
-                                                            </div>
-                                                        </div>
-                                                    </td>
-
-                                                    <td className="px-3 py-4 text-center align-middle">
-                                                        <Checkbox
-                                                            checked={selected === "not_delivered"}
-                                                            onCheckedChange={() => handleStatusChange(code, "not_delivered")}
-                                                            className="h-8 w-8 rounded-xl border-2 border-muted-foreground/30 data-[state=checked]:bg-red-500 data-[state=checked]:border-red-500 data-[state=checked]:text-white [&_svg]:h-5 [&_svg]:w-5 shadow-sm transition-all"
-                                                        />
-                                                    </td>
-
-                                                    <td className="px-3 py-4 text-center align-middle">
-                                                        <Checkbox
-                                                            checked={selected === "has_concern"}
-                                                            onCheckedChange={() => handleStatusChange(code, "has_concern")}
-                                                            className="h-8 w-8 rounded-xl border-2 border-muted-foreground/30 data-[state=checked]:bg-orange-500 data-[state=checked]:border-orange-500 data-[state=checked]:text-white [&_svg]:h-5 [&_svg]:w-5 shadow-sm transition-all"
-                                                        />
-                                                    </td>
-
-                                                    <td className="px-3 py-4 text-center align-middle">
-                                                        <Checkbox
-                                                            checked={selected === "has_return"}
-                                                            onCheckedChange={() => handleStatusChange(code, "has_return")}
-                                                            className="h-8 w-8 rounded-xl border-2 border-muted-foreground/30 data-[state=checked]:bg-rose-500 data-[state=checked]:border-rose-500 data-[state=checked]:text-white [&_svg]:h-5 [&_svg]:w-5 shadow-sm transition-all"
-                                                        />
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })}
-                                    </tbody>
-                                </table>
+                                <div className="space-y-3">
+                                    {customers.map((customer) => (
+                                        <div
+                                            key={customer.customer_code}
+                                            className="p-4 rounded-xl border border-border/50 bg-muted/10 hover:bg-muted/20 transition-colors"
+                                        >
+                                            <div className="flex items-start gap-3.5">
+                                                <div className="h-10 w-10 mt-0.5 rounded-xl bg-red-500/5 border border-red-500/10 flex items-center justify-center shrink-0">
+                                                    <Users className="h-4 w-4 text-red-600" />
+                                                </div>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="text-sm font-black text-foreground uppercase truncate">
+                                                        {customer.customer_name}
+                                                    </div>
+                                                    <div className="text-[10px] font-bold text-muted-foreground/70 tracking-widest uppercase mb-1.5">
+                                                        Code: {customer.customer_code}
+                                                    </div>
+                                                    {customer.invoices && customer.invoices.length > 0 && (
+                                                        <ul className="mt-2 list-disc list-inside text-xs font-semibold text-muted-foreground/80 tracking-wide space-y-1">
+                                                            {customer.invoices.map((inv, idx) => (
+                                                                <li key={idx}>
+                                                                    {inv.no} &mdash;{" "}
+                                                                    <span className="font-bold text-foreground/80">
+                                                                        ₱{inv.amount.toLocaleString(undefined, {
+                                                                            minimumFractionDigits: 2,
+                                                                            maximumFractionDigits: 2,
+                                                                        })}
+                                                                    </span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
 
                             {/* REMARKS FIELD */}
@@ -225,7 +179,7 @@ export function ArrivalDetailsModal({
 
                     <Button
                         className="h-11 px-7 rounded-xl font-black text-xs sm:text-sm uppercase tracking-[0.12em] !text-white !bg-red-600 hover:!bg-red-700 border-none"
-                        onClick={() => onConfirm(deliveryStatuses, remarks)}
+                        onClick={() => onConfirm(undefined, remarks)}
                         disabled={disableConfirm}
                     >
                         {isConfirming ? (
