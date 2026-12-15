@@ -1,0 +1,192 @@
+1
+00:00:00,100 --> 00:00:01,255
+Magandang araw!
+
+2
+00:00:01,255 --> 00:00:05,952
+Ito ang gabay sa paggamit ng VOS-WEB
+Kiosk Management System.
+
+3
+00:00:05,952 --> 00:00:11,788
+Dito sa Kiosk Management Hub, makikita
+ang lahat ng active modules tulad ng
+
+4
+00:00:11,788 --> 00:00:13,344
+Inbound at Outbound,
+
+5
+00:00:13,344 --> 00:00:18,580
+Asset Alert, at ang mga Attendance
+portals para sa iba't ibang site.
+
+6
+00:00:22,193 --> 00:00:27,950
+Para mag-log ng attendance, i-tap lang
+ang nais na site tile, halimbawa ang
+
+7
+00:00:27,950 --> 00:00:29,178
+Men2 Attendance.
+
+8
+00:00:29,178 --> 00:00:34,023
+Sa loob ng module, makikita ang
+connection status sa itaas, ang
+
+9
+00:00:34,023 --> 00:00:35,177
+Refresh button,
+
+10
+00:00:35,177 --> 00:00:37,075
+at ang attendance screen.
+
+11
+00:00:37,075 --> 00:00:42,765
+Kapag tapos na, pindutin ang malaking
+Back button sa ibaba para bumalik sa
+
+12
+00:00:42,765 --> 00:00:43,073
+Hub.
+
+13
+00:00:46,692 --> 00:00:52,090
+Para naman sa Inbound at Outbound,
+i-tap ang blue Logistics tile.
+
+14
+00:00:52,090 --> 00:00:57,572
+Lalabas ang RFID verification dialog
+para sa authorized personnel.
+
+15
+00:00:57,572 --> 00:01:02,951
+I-scan ang iyong RFID card upang
+awtomatikong makapasok sa Kiosk
+
+16
+00:01:02,951 --> 00:01:04,548
+Dispatch dashboard.
+
+17
+00:01:08,162 --> 00:01:13,839
+Sa Kiosk Dispatch, maaaring mag-search
+gamit ang PDP number o pangalan ng
+
+18
+00:01:13,839 --> 00:01:14,383
+driver,
+
+19
+00:01:14,383 --> 00:01:17,762
+at mag-filter sa For Dispatch o For
+Inbound.
+
+20
+00:01:17,762 --> 00:01:20,527
+I-click ang isang For Dispatch plan,
+
+21
+00:01:20,527 --> 00:01:25,739
+i-scan ang RFID ng Driver at Helper
+hanggang ma-verify ang parehong
+
+22
+00:01:25,739 --> 00:01:26,517
+checkmark,
+
+23
+00:01:26,517 --> 00:01:31,801
+pindutin ang Next para i-review ang
+Dispatch Summary, at i-click ang
+
+24
+00:01:31,801 --> 00:01:33,122
+Confirm Dispatch.
+
+25
+00:01:37,028 --> 00:01:42,604
+Para sa pagbabalik ng sasakyan, piliin
+ang For Inbound tab at buksan ang
+
+26
+00:01:42,604 --> 00:01:42,991
+plan.
+
+27
+00:01:42,991 --> 00:01:48,412
+I-scan ang RFID ng Driver at pindutin
+ang Next para sa Confirm Arrival
+
+28
+00:01:48,412 --> 00:01:49,031
+Details.
+
+29
+00:01:49,031 --> 00:01:54,749
+Maaaring lagyan ng check kung may Not
+Delivered, Has Concern, o Has Return
+
+30
+00:01:54,749 --> 00:01:56,217
+ang bawat customer,
+
+31
+00:01:56,217 --> 00:02:00,269
+maglagay ng remarks, at pindutin ang
+Confirm Arrival.
+
+32
+00:02:00,269 --> 00:02:05,998
+Pagkatapos, pindutin ang Back button
+para ligtas na mag-log out pabalik sa
+
+33
+00:02:05,998 --> 00:02:06,308
+Hub.
+
+34
+00:02:10,215 --> 00:02:15,072
+Sa Asset Alert module naman,
+binabantayan ang mga naka-monitor na
+
+35
+00:02:15,072 --> 00:02:16,790
+kagamitan sa Main Gate.
+
+36
+00:02:16,790 --> 00:02:21,001
+Kapag na-scan ang RFID tag ng isang
+active warning asset,
+
+37
+00:02:21,001 --> 00:02:26,081
+agad itong lilitaw sa live Alert List
+kasama ang detalye ng asset at
+
+38
+00:02:26,081 --> 00:02:27,650
+accountable employee.
+
+39
+00:02:27,650 --> 00:02:30,975
+Pindutin ang Back to Dashboard upang
+bumalik.
+
+40
+00:02:34,581 --> 00:02:38,738
+At iyon ang kumpletong gabay sa Kiosk
+Management System.
+
+41
+00:02:38,738 --> 00:02:43,562
+Kapag naka-idle ang kiosk, kusang
+magpe-play ang tutorial na ito.
+
+42
+00:02:43,562 --> 00:02:48,981
+I-tap lang ang kahit saang bahagi ng
+screen anumang oras upang magsimula.

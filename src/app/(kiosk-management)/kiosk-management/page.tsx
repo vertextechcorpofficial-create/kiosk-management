@@ -33,6 +33,7 @@ import Link from "next/link";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { KioskIdleVideoOverlay } from "@/modules/kiosk-management/fullscreen/KioskIdleVideoOverlay";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -322,6 +323,8 @@ export default function KioskManagementPage() {
 
     return (
         <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-100 p-8 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 relative">
+            {/* Idle Tutorial Video Screensaver (only on Kiosk Hub) */}
+            <KioskIdleVideoOverlay />
 
             {/* Global Logout Button */}
             <div className="absolute top-8 right-8 z-50">
